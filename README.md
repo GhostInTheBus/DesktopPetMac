@@ -11,6 +11,14 @@ made for desktopPet (and the online editor) works here unchanged.
 All credit for the original application, the pet format and the pets goes to Adriano Petrucci and
 the pet authors listed in the upstream [`Pets/pets.json`](https://github.com/Adrianotiger/desktopPet/blob/master/Pets/pets.json).
 
+## This fork
+
+One behavior change (`land-near-top` branch): upstream refuses to land the pet on a
+window whose top edge is within the top 20 px of the work area. With tall macOS
+windows whose title bars sit 50–80 px below the menu bar, that excluded nearly every
+window. This fork only skips windows flush with the menu bar, so the pet is never
+drawn over it, and lands on everything else. Everything else is iappyx's port.
+
 ## Build & run
 
 Requires macOS 12+ and Xcode command line tools (`xcode-select --install`).
