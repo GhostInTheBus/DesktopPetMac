@@ -677,7 +677,10 @@ final class PetWindow: NSWindow {
             let rct = w.frame
             if bottom < Double(rct.minY) && bottom + Double(dy) >= Double(rct.minY) &&
                 positionX >= Double(rct.minX) - petWidth / 2 && positionX + petWidth <= Double(rct.maxX) + petWidth / 2 &&
-                positionY > 20 + Double(area.minY) {
+                // Upstream refuses any landing in the top 20 px of the work area, which on a Mac
+                // with tall windows rules out nearly every title bar. Only skip windows flush
+                // with the menu bar, so the pet is never drawn over it.
+                Double(rct.minY) > Double(area.minY) + 8 {
                 if !DesktopGeometry.isTopEdgeCovered(of: w, atX: positionX, width: petWidth) {
                     currentWindow = w
                     currentWindowFrame = rct
