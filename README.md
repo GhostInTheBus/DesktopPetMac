@@ -5,6 +5,10 @@ A macOS port of [desktopPet](https://github.com/Adrianotiger/desktopPet) by Adri
 integration (windows, Dock and window detection, menu bar, pet downloads) is new.
 Swift + AppKit, no Xcode project needed.
 
+https://github.com/user-attachments/assets/74eb7cfc-5c3c-4658-ad8f-3a032032f28f
+
+[Watch on YouTube](https://youtu.be/3rqHsnIN2CI) (1:27)
+
 It reads the **same `animations.xml` pet files** as the Windows version, so every pet
 made for desktopPet (and the online editor) works here unchanged.
 
